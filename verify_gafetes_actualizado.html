@@ -1,0 +1,59 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Verificación de Gafete - Empresa</title>
+<style>
+  body{font-family: Arial, sans-serif; max-width:720px;margin:30px auto;color:#111}
+  .card{border:1px solid #ddd;padding:20px;border-radius:8px}
+  .notfound{color:#a00}
+  .ok{color:green}
+  small{color:#555}
+</style>
+</head>
+<body>
+  <h2>Verificación de Gafete</h2>
+  <div id="result" class="card">Comprobando...</div>
+
+<script>
+const employees = {
+  "EMP-017": {name:"Ivana Lilianzur Fuentes Aban", role:"Líder de proyecto", dept:"Investigación y desarrollo", validUntil:"21/03/2026"},
+  "EMP-013": {name:"Jacqueline González Manzo", role:"Investigador asociado", dept:"Investigación y desarrollo", validUntil:"14/05/2026"},
+  "EMP-001": {name:"Juan Pérez", role:"Gerente de Calidad", dept:"Calidad", validUntil:"15/06/2026"},
+  "EMP-002": {name:"María López", role:"Operaciones", dept:"Producción", validUntil:"31/12/2025"},
+  "EMP-003": {name:"Carlos Mendoza", role:"Técnico en I+D", dept:"Investigación y desarrollo", validUntil:"10/09/2026"},
+  "EMP-004": {name:"Ana García", role:"Especialista en Logística", dept:"Logística", validUntil:"01/11/2025"},
+  "EMP-005": {name:"Luis Ramírez", role:"Asistente Administrativo", dept:"Administración", validUntil:"20/08/2026"}
+};
+
+function getParam(name){
+  const u = new URL(location.href);
+  return u.searchParams.get(name);
+}
+
+const id = getParam('id');
+const result = document.getElementById('result');
+
+if(!id){
+  result.innerHTML = `<p>Escanea el código QR del gafete o añade <code>?id=EMP-017</code> al final de la URL.</p>`;
+} else {
+  const emp = employees[id];
+  if(emp){
+    result.innerHTML = `
+      <h3 class="ok">Gafete válido</h3>
+      <p><strong>ID:</strong> ${id}</p>
+      <p><strong>Nombre:</strong> ${emp.name}</p>
+      <p><strong>Cargo:</strong> ${emp.role}</p>
+      <p><strong>Departamento:</strong> ${emp.dept}</p>
+      <p><strong>Válido hasta:</strong> ${emp.validUntil}</p>
+      <p><small>Verificado por sistema de seguridad de Empresa.</small></p>
+    `;
+  } else {
+    result.innerHTML = `<h3 class="notfound">Gafete NO válido</h3><p>No se encontró el ID: <strong>${id}</strong></p><p><small>Si crees que es un error, contacta a RRHH.</small></p>`;
+  }
+}
+</script>
+</body>
+</html>
